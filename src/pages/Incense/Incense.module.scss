@@ -1,0 +1,49 @@
+.altar {
+  height: 178px;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 22px;
+  position: relative;
+
+  i {
+    background: #9c4230;
+    width: 5px;
+    height: 115px;
+    transform-origin: bottom;
+
+    &[data-lit='true'] {
+      border-top: 7px solid #ff5420;
+      box-shadow: 0 -9px 12px -3px orange;
+
+      &::before {
+        content: '';
+        display: block;
+        width: 12px;
+        height: 22px;
+        border-radius: 50%;
+        background: white;
+        filter: blur(4px);
+        animation: smoke 2s infinite;
+      }
+    }
+  }
+
+  &::after {
+    content: '福';
+    position: absolute;
+    width: 130px;
+    background: #a93522;
+    border: 4px solid #642718;
+    border-top: 9px solid #d99532;
+    border-radius: 6px 6px 50px 50px;
+    color: #ffd976;
+    font: bold 26px/46px serif;
+  }
+}
+
+@keyframes smoke {
+  from { transform: translateY(-22px); }
+  to { transform: translate(18px, -64px) scale(2); opacity: 0; }
+}

@@ -1,0 +1,21 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 8px;
+  padding: 32px 0;
+
+  button {
+    white-space: nowrap;
+    padding-inline: 0;
+  }
+
+  @media (min-width: 850px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+label:has(+ .grid) select {
+  font: inherit;
+  padding: 10px;
+  border-radius: 10px;
+}

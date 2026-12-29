@@ -1,0 +1,52 @@
+.page {
+  color: #202735;
+  margin: 32px auto 64px;
+
+  a {
+    display: inline-block;
+    padding: 12px 0;
+    margin-bottom: 12px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  section {
+    border: 2px solid;
+    border-radius: 22px;
+    padding: clamp(14px, 4vw, 48px);
+    text-align: center;
+    box-shadow: 0 5px;
+
+    h1 {
+      margin: 12px 0 28px;
+      font-size: clamp(24px, 5vw, 46px);
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit;
+      font-weight: bold;
+      border: 2px solid;
+      background: #fffdf5;
+      border-radius: 12px;
+      box-shadow: 0 4px;
+      padding: 10px 16px;
+      margin: 6px;
+      min-height: 46px;
+      touch-action: manipulation;
+
+      &:active, &[aria-pressed='true'] {
+        translate: 0 3px;
+        background: #ffda64;
+        box-shadow: 0 1px;
+      }
+    }
+
+    output {
+      display: block;
+      margin: 24px auto;
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight: bold;
+    }
+  }
+}

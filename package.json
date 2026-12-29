@@ -1,0 +1,36 @@
+{
+  "name": "static-font-html",
+  "version": "1.0.0",
+  "description": "unicloud's html",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource/ma-shan-zheng": "^6.0.1",
+    "@fontsource/zcool-xiaowei": "^6.0.1",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/three": "^0.188.0",
+    "canvas-confetti": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "sass": "^1.109.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

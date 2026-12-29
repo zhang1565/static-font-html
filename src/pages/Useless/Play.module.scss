@@ -1,0 +1,15 @@
+.stage {
+  display: grid;
+  place-items: center;
+  height: 210px;
+  overflow: hidden;
+
+  div {
+    font-size: min(19vw, 80px);
+    animation: play 900ms ease-in-out;
+  }
+}
+
+@keyframes play {
+  from { transform: none; }
+}
