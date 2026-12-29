@@ -1,5 +1,5 @@
 .altar {
-  height: 178px;
+  height: clamp(148px, 24svh, 178px);
   display: flex;
   justify-content: center;
   align-items: end;

@@ -13,7 +13,7 @@ export const projects = [
   {
     path: '/greeting',
     title: '专属新年祝福',
-    description: '写一封雪信，生成朋友专属的链接。',
+    description: '选择雪信或烟花，生成专属祝福链接。',
     icon: '💌',
     color: '#ffd4bf',
     Page: lazy(() => import('@/pages/Winter/components/Editor')),

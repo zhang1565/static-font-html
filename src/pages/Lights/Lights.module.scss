@@ -7,6 +7,7 @@
   font-family: 'Kaiti SC', KaiTi, serif;
 
   canvas {
+    display: block;
     width: 100%;
     height: 100%;
     touch-action: none;
@@ -18,6 +19,12 @@
     width: 100%;
     pointer-events: none;
     text-shadow: 0 2px 12px #000;
+  }
+
+  &:has(section, dialog[open]) {
+    header, aside {
+      visibility: hidden;
+    }
   }
 
   header {
@@ -41,6 +48,8 @@
   }
 
   button {
+    min-height: 44px;
+    touch-action: manipulation;
     pointer-events: auto;
     background: #11152cd9;
     color: #ffedc4;
@@ -56,15 +65,18 @@
   }
 
   section, dialog {
-    width: min(80%, 420px);
+    box-sizing: border-box;
+    width: min(calc(100% - 32px), 466px);
     color: #ffedc4;
     background: #120e29ed;
     border: 1px solid #ffc08977;
     border-radius: 20px;
-    padding: 22px;
-    font-size: 20px;
-    max-height: 64vh;
+    padding: clamp(14px, 4vw, 22px);
+    font-size: clamp(16px, 4vw, 20px);
+    max-height: 80vh;
+    max-height: min(80dvh, 720px);
     overflow: auto;
+    overscroll-behavior: contain;
     overflow-wrap: anywhere;
 
     p {
@@ -75,7 +87,8 @@
 
     input {
       display: block;
-      width: 90%;
+      box-sizing: border-box;
+      width: 100%;
       margin: 18px auto;
       padding: 12px;
       font: 16px system-ui;
@@ -88,5 +101,32 @@
     left: 50%;
     z-index: 2;
     transform: translate(-50%, -50%);
+  }
+
+  @media (max-height: 500px) {
+    header {
+      top: 10px;
+
+      h1 {
+        margin-bottom: 4px;
+        font-size: 20px;
+      }
+    }
+
+    aside {
+      bottom: max(4px, env(safe-area-inset-bottom));
+
+      p {
+        margin: 0 0 4px;
+      }
+    }
+
+    dialog {
+      padding: 12px;
+
+      input {
+        margin: 8px auto;
+      }
+    }
   }
 }

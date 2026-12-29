@@ -1,11 +1,12 @@
 .stage {
   display: grid;
   place-items: center;
-  height: 210px;
+  height: clamp(128px, 30svh, 210px);
   overflow: hidden;
 
   div {
-    font-size: min(19vw, 80px);
+    font-size: min(19vw, 11svh, 80px);
+    line-height: 1;
     animation: play 900ms ease-in-out;
   }
 }

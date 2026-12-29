@@ -29,9 +29,11 @@ export function paintText(ctx: CanvasRenderingContext2D, text: string, width: nu
     }
   }
   const spread = Math.max(0, 1 - (now - start) / 570) ** 3
+  // 矮屏给顶部倒计时留出空间。
   const scale = Math.min(width / 500, height / 250)
+  const centerY = Math.max(height * .35, 64 + 55 * scale)
   ctx.fillStyle = '#fff5ac'
   for (const [x, y, dx, dy] of dots) {
-    ctx.fillRect(width / 2 + x * scale + dx * width * spread, height * .35 + y * scale + dy * height * spread, 2.4 * scale, 2.4 * scale)
+    ctx.fillRect(width / 2 + x * scale + dx * width * spread, centerY + y * scale + dy * height * spread, 2.4 * scale, 2.4 * scale)
   }
 }

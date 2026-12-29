@@ -9,13 +9,20 @@
     padding-inline: 0;
   }
 
-  @media (min-width: 850px) {
+  @media (min-width: 560px) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  @media (max-height: 680px) {
+    gap: 8px;
+    padding: 16px 0;
   }
 }
 
 label:has(+ .grid) select {
   font: inherit;
+  min-height: 44px;
+  max-width: 100%;
   padding: 10px;
   border-radius: 10px;
 }

@@ -2,6 +2,8 @@
   display: block;
   width: 100%;
   height: clamp(300px, 52vh, 540px);
+  height: clamp(200px, 52svh, 540px);
+  touch-action: manipulation;
   cursor: crosshair;
   border-radius: 18px;
   background: linear-gradient(#57d4ea, #186199 65%, #153969 96%, #f6ca8a 96%);
