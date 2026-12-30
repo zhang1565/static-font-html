@@ -3,6 +3,14 @@ import { lazy } from 'react'
 // 入口与路由共享配置，作品代码按需加载。
 export const projects = [
   {
+    path: '/study',
+    title: '进阶计划 · 182 Days',
+    description: 'Java 全栈 × AI · 学习与训练日历',
+    icon: '📗',
+    color: '#cff2df',
+    Page: lazy(() => import('@/pages/Study')),
+  },
+  {
     path: '/lights',
     title: '今夜，万家灯火',
     description: '湖畔看烟花，写下心愿，放飞孔明灯。',

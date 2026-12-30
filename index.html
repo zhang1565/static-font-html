@@ -4,6 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>404 LAB · 网页实验室</title>
+    <script>
+      // 学习页的首帧先匹配时段，避免深色模式加载时闪白。
+      if (location.hash.startsWith('#/study')) {
+        let prefs = {}
+        try {
+          prefs = JSON.parse(localStorage.getItem('study-theme') || '{}') || {}
+        } catch {
+          prefs = {}
+        }
+        const time = new Date().toTimeString().slice(0, 5)
+        const light = prefs.日间 || '07:00'
+        const dark = prefs.夜间 || '19:00'
+        let night = light < dark ? time < light || time >= dark : time >= dark && time < light
+        if (prefs.主题 === '系统') {
+          night = matchMedia('(prefers-color-scheme: dark)').matches
+        } else if (['浅色', '深色'].includes(prefs.主题)) {
+          night = prefs.主题 === '深色'
+        }
+        const root = document.documentElement.style
+        root.setProperty('--study-bg', night ? '#0e1116' : '#e0f4ef')
+        root.setProperty('--study-ink', night ? '#edf2ff' : '#082d22')
+      }
+    </script>
+    <style>body:has(#root:empty) { background: var(--study-bg); }</style>
   </head>
   <body>
     <div id="root"></div>

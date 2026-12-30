@@ -6,7 +6,23 @@ import { projects } from '@/router/projects'
 // 统一处理作品路由、加载提示和无效链接。
 export default function App() {
   return (
-    <Suspense fallback={<main>正在加载…</main>}>
+    <Suspense
+      fallback={
+        location.hash.startsWith('#/study') ? (
+          <div
+            style={{
+              background: 'var(--study-bg)',
+              color: 'var(--study-ink)',
+              minHeight: '100vh',
+            }}
+          >
+            正在加载…
+          </div>
+        ) : (
+          <main>正在加载…</main>
+        )
+      }
+    >
       <Routes>
         <Route path="/" element={<Home />} />
         {projects.map(({ path, Page }) => (
